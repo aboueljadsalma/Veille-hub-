@@ -15,7 +15,7 @@ CREATE Table Formateurs (
 create table Sujets (
     id INT AUTO_INCREMENT PRIMARY KEY ,
     Titre VARCHAR(150) NOT NULL ,
-    Catégorie VARCHAR(20) NOT NULL CHECK (Catégorie IN ("front","back","bdd","outils","soft_skills")) ,
+    Categorie VARCHAR(20) NOT NULL CHECK (Categorie IN ("front","back","bdd","outils","soft_skills")) ,
     Description TEXT ,
     Difficulte INT NOT NULL CHECK (Difficulte IN (1 , 2 , 3)) ,
     Data_creation DATE NOT NULL DEFAULT (CURRENT_DATE) ,
