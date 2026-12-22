@@ -1,0 +1,95 @@
+USE veillehub ;
+
+INSERT INTO Formateurs ( Nom_Prenom , Email)
+VALUES ('Soufiane Boushaba' , 'Soufiane@gmail.com'),
+('Hakim Alloui' , 'Hakim.allaoui@gmail.com'),
+('Sihame Rahimi' , 'Rahimi.s@gmail.com'),
+('Haitam Aboujad' , 'Haitam.abou@gmail.com');
+
+
+INSERT INTO Sujets (Titre, Categorie, Description, Difficulte, Formateur_id)
+VALUES('Agile et Scrum', 'soft_skills', 'Comprendre les principes Agile et Scrum.', 2, 1),
+('Mobile first / Responsive design', 'front', 'Adapter une interface à tous les écrans.', 2, 2),
+('Les Sélecteurs, les Événements et les Animations CSS', 'front', 'Créer des interactions et animations avec CSS.', 3, 3),
+('Sélectionner et parcourir le DOM', 'front', 'Manipuler les éléments HTML avec JavaScript.', 2, 4),
+('Les événements, la propagation et la délégation', 'front', 'Gérer les événements en JavaScript.', 3, 1),
+('Bonnes pratiques JavaScript et débogage avec les DevTools', 'front', 'Écrire et déboguer du code JavaScript propre.', 3, 2),
+('Modulariser le code JavaScript avec les modules ES6', 'front', 'Organiser le code avec les modules JavaScript.', 3, 3),
+('Comparer Local Storage et Session Storage', 'outils', 'Stocker des données dans le navigateur.', 2, 4),
+('Drag & Drop en JavaScript', 'front', 'Créer une fonctionnalité de glisser-déposer.', 3, 1),
+('HTTP vs HTTPS : certificats SSL & TLS', 'outils', 'Comprendre la sécurité des connexions web.', 1, 2),
+('Loi de protection des données personnelles (RGPD)', 'soft_skills', 'Comprendre les règles de protection des données.', 2, 3),
+('Comparer les formats de données : JSON, BSON, YAML & XML', 'outils', 'Comparer les formats et leurs utilisations.', 3, 4),
+('Comprendre les différences entre TCP et UDP', 'outils', 'Comparer les protocoles TCP et UDP.', 3, 1),
+('Qualité du code et débogage', 'outils', 'Améliorer la qualité du code et corriger les erreurs.', 2, 2),
+('TypeScript — ajouter des types à JavaScript', 'outils', 'Découvrir le typage avec TypeScript.', 1, 3),
+('Base de données relationnelle et MySQL dans Docker', 'bdd', 'Découvrir MySQL et gérer une base avec Docker.', 2, 4),
+('Modéliser et contraindre une base de données', 'bdd', 'Créer un ERD et définir les contraintes SQL.', 3, 1),
+('Le CRUD en SQL et les filtres WHERE', 'back', 'Manipuler les données et utiliser les filtres SQL.', 2, 2),
+('Trier, calculer et regrouper', 'bdd', 'Trier et regrouper les données avec SQL.', 3, 3),
+('Relier deux tables (jointures)', 'bdd', 'Relier les tables avec les jointures SQL.', 3, 4),
+('Premiers pas en PHP', 'back', 'Découvrir les bases du langage PHP.', 1, 1),
+('Les formulaires en PHP', 'back', 'Traiter et valider les formulaires avec PHP.', 2, 2),
+('Organiser et livrer un projet PHP', 'back', 'Structurer un projet PHP et préparer sa livraison.', 3, 3),
+('PDO au-delà des bases', 'back', 'Utiliser PDO et gérer les erreurs SQL.', 3, 4),
+('Ne jamais faire confiance aux données utilisateur', 'back', 'Valider et sécuriser les données utilisateur.', 2, 1);
+
+
+
+INSERT INTO Apprenants (Nom_Prenom, Email)
+VALUES ('Salma Aboueljad' , 'salmaabou@gmail.com'),
+('Yassine El Fassi', 'yassine.elfassi@gmail.com'),
+('Imane Berrada', 'imane.berrada@gmail.com'),
+('Hamza Alaoui', 'hamza.alaoui@gmail.com'),
+('Sara Bennani', 'sara.bennani@gmail.com'),
+('Anas Tazi', 'anas.tazi@gmail.com'),
+('Nour El Idrissi', 'nour.elidrissi@gmail.com'),
+('Mehdi Chraibi', 'mehdi.chraibi@gmail.com'),
+('Meryem Lahlou', 'meryem.lahlou@gmail.com'),
+('Omar Belkadi', 'omar.belkadi@gmail.com'),
+('Aya El Mansouri', 'aya.elmansouri@gmail.com'),
+('Amine Raji', 'amine.raji@gmail.com'),
+('Hiba Saidi', 'hiba.saidi@gmail.com'),
+('Salma Amrani', 'salma.amrani@gmail.com'),
+('Zakaria Fadili', 'zakaria.fadili@gmail.com'),
+('Kawtar Naciri', 'kawtar.naciri@gmail.com'),
+('Bilal Ouazzani', 'bilal.ouazzani@gmail.com'),
+('Chaimae Rahmani', 'chaimae.rahmani@gmail.com'),
+('Reda El Khatib', 'reda.elkhatib@gmail.com'),
+('Lina Bennis', 'lina.bennis@gmail.com'),
+('Ayoub Mernissi', 'ayoub.mernissi@gmail.com'),
+('Rania Chafai', 'rania.chafai@gmail.com'),
+('Dounia El Gharbi', 'dounia.elgharbi@gmail.com'),
+('Ilyas Haddad', 'ilyas.haddad@gmail.com'),
+('Maha Zerouali', 'maha.zerouali@gmail.com'),
+('Taha Ait Lahcen', 'taha.aitlahcen@gmail.com');
+
+
+INSERT INTO Presentation (Apprenant_id, Date_creation, Note, Feedback, Sujet_id)
+VALUES
+(1, '2026-12-01', 42, 'Bonne présentation et bonne organisation.', 1),
+(2, '2026-12-02', 15, 'Manque de préparation et de clarté.', 2),
+(3, '2026-12-03', 29, 'Présentation moyenne, plusieurs points à améliorer.', 3),
+(4, '2026-12-04', 48, 'Excellent travail et bonne explication.', 4),
+(5, '2026-12-05', 17, 'Sujet mal maîtrisé, explications insuffisantes.', 5),
+(6, '2026-12-06', 34, 'Présentation correcte, mais manque de détails.', 6),
+(7, '2026-12-07', 21, 'Quelques difficultés dans la compréhension du sujet.', 7),
+(8, '2026-12-08', 50, 'Très bonne maîtrise et excellente communication.', 8),
+(9, '2026-12-09', 27, 'Présentation acceptable, à mieux organiser.', 9),
+(10, '2026-12-10', 39, 'Bon contenu, quelques hésitations.', 10),
+(11, '2026-12-11', 18, 'Manque de structure et de préparation.', 11),
+(12, '2026-12-12', 32, 'Bonne compréhension, mais explication incomplète.', 12),
+(13, '2026-12-13', 44, 'Bon travail et présentation claire.', 13),
+(14, '2026-12-14', 23, 'Difficultés à expliquer certains concepts.', 14),
+(15, '2026-12-15', 35, 'Présentation satisfaisante avec quelques erreurs.', 15),
+(16, '2026-12-16', 15, 'Sujet peu maîtrisé, beaucoup de points à revoir.', 16),
+(17, '2026-12-17', 47, 'Très bonne présentation et contenu pertinent.', 17),
+(18, '2026-12-18', 26, 'Présentation peu structurée.', 18),
+(19, '2026-12-19', 41, 'Bon travail, mais exemples insuffisants.', 19),
+(20, '2026-12-20', 30, 'Résultat moyen, des améliorations sont nécessaires.', 20),
+(21, '2026-12-21', 49, 'Excellent travail, explications précises.', 21),
+(22, '2026-12-22', 19, 'Manque de clarté et de maîtrise.', 22),
+(23, '2026-12-23', 33, 'Présentation correcte, mais manque de pratique.', 23),
+(24, '2026-12-24', 16, 'Préparation insuffisante et contenu incomplet.', 24),
+(25, '2026-12-25', 45, 'Bonne présentation avec des exemples pertinents.', 25),
+(26, '2026-12-26', 24, 'Plusieurs erreurs dans les explications.', 1);
