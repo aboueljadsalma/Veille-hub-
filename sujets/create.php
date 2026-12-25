@@ -17,10 +17,10 @@ if($_SERVER['REQUEST_METHOD']== 'POST'){
 
 
 
-    if ($Titre == ""){
+if ($Titre == ""){
     $err [] = "Le champ titre est requis pour créer un sujet.";
-}elseif(!preg_match('/^[A-Za-z]{3,100}$/', $Titre)){
-        $err[]="invalid username. ";
+}elseif(strlen($Titre) < 3){
+        $err[]="Le nom d'utilisateur renseigné n'est pas valide.";
 }
 if($Categorie == ""){
     $err [] = "La catégorie renseignée n'est pas reconnue.";
@@ -33,8 +33,8 @@ if($Formateur_id == ""){
 }
 if(empty($err)){
 
-$sql =("INSERT INTO Sujets(Titre, Categorie, Description, Difficulte, Formateur_id)
-VALUES(:Titre , :Categorie , :Description , :Diffictulte , :Formateur_id)");
+$sql ="INSERT INTO Sujets(Titre, Categorie, Description, Difficulte, Formateur_id)
+VALUES(:Titre , :Categorie , :Description , :Difficulte , :Formateur_id)";
 
 $stmt = $pdo->prepare($sql);
 
