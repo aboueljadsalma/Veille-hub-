@@ -1,7 +1,7 @@
 <?php
 require __DIR__ . '/../database.php';
 
-$sql =("SELECT * FROM Sujets INNER JOIN Formateurs ON Sujets.Formateur_id = Formateurs.id");
+$sql =("SELECT Formateurs.Nom_Prenom , Sujets.id , Sujets.Titre  , Sujets.Categorie , Sujets.Difficulte FROM Sujets INNER JOIN Formateurs ON Sujets.Formateur_id = Formateurs.id");
 $sujets = $pdo -> query ($sql) -> fetchAll ();
 // print_r($sujets)
 
@@ -70,7 +70,7 @@ $sujets = $pdo -> query ($sql) -> fetchAll ();
                 <td><span class="badge badge-green"><?= $Sujet["Difficulte"] ?></span></td>
                 <td><?= $Sujet["Nom_Prenom"] ?></td>
                 <td class="actions">
-                    <a class="btn btn-light btn-sm" href="../sujets/edit.html?id=1">Modifier</a>
+                    <a class="btn btn-light btn-sm" href="../sujets/edit.php?id=<?=$Sujet["id"] ?>">Modifier</a>
                     <form method="post" action="#">
                         <input type="hidden" name="id" value="1">
                         <button class="btn btn-danger btn-sm" type="submit">Supprimer</button>
