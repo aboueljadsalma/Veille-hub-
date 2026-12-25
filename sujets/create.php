@@ -6,6 +6,7 @@ $err = [];
 $Titre = "";
 $Categorie = "";
 $Description = "";
+$Difficulte = "";
 $Formateur_id = "";
 
 if($_SERVER['REQUEST_METHOD']== 'POST'){
@@ -20,7 +21,7 @@ if($_SERVER['REQUEST_METHOD']== 'POST'){
 if ($Titre == ""){
     $err [] = "Le champ titre est requis pour créer un sujet.";
 }elseif(strlen($Titre) < 3){
-        $err[]="Le nom d'utilisateur renseigné n'est pas valide.";
+        $err[]="Le titre doit contenir au moins 3 caractères.";
 }
 if($Categorie == ""){
     $err [] = "La catégorie renseignée n'est pas reconnue.";
@@ -37,8 +38,6 @@ $sql ="INSERT INTO Sujets(Titre, Categorie, Description, Difficulte, Formateur_i
 VALUES(:Titre , :Categorie , :Description , :Difficulte , :Formateur_id)";
 
 $stmt = $pdo->prepare($sql);
-
-var_dump($Titre);
 $stmt->execute([
     ':Titre' => $Titre,
     ':Categorie' => $Categorie ,
@@ -47,6 +46,9 @@ $stmt->execute([
     ':Formateur_id' => $Formateur_id
 ]
 );
+
+header("Location: index.php ");
+exit;
 }
 
 }
@@ -100,7 +102,7 @@ $stmt->execute([
     <form class="form" method="post" action="" novalidate>
         <div>
             <label for="titre">Titre</label>
-            <input type="text" id="titre" name="titre" value="<?php $Titre ?>" placeholder="Ex. Docker pour les débutants">
+            <input type="text" id="titre" name="titre" value="" placeholder="Ex. Docker pour les débutants">
         </div>
 
         <div class="form-row">
@@ -117,7 +119,7 @@ $stmt->execute([
             </div>
             <div>
                 <label for="difficulte">Difficulté</label>
-                <select id="difficulte" name="difficulte" require>
+                <select id="difficulte" name="difficulte" required>
                     <option value="">— Choisir —</option>
                     <option value="1" >1 · Facile</option>
                     <option value="2" >2 · Moyen</option>
@@ -128,18 +130,18 @@ $stmt->execute([
 
         <div>
             <label for="formateur_id">Proposé par</label>
-            <select id="formateur_id" name="formateur_id">
+            <select id="formateur_id" name="formateur_id" required>
                 <option value="">— Choisir un formateur —</option>
                 <option value="1" >Soufiane Boushaba</option>
                 <option value="2">Hakim Alloui</option>
-                <option value="2">Sihame Rahimi</option>
-                <option value="2">Haitam Aboujad</option>
+                <option value="3">Sihame Rahimi</option>
+                <option value="4">Haitam Aboujad</option>
             </select>
         </div>
 
         <div>
             <label for="description">Description <span class="hint">(facultatif)</span></label>
-            <textarea id="description" name="description" placeholder="Ce que la veille doit couvrir…" ></textarea>
+            <textarea id="description" name="description" placeholder="Ce que la veille doit couvrir…"></textarea>
         </div>
 
         <div class="form-actions">
